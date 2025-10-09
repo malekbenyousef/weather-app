@@ -6,10 +6,11 @@ let response = await fetch(`https://weather.visualcrossing.com/VisualCrossingWeb
 let weatherData = await response.json();
 
     console.log(weatherData);
+    displayDOM(weatherData)
 }
 catch(error){
     console.error("error while fetching", error);
-displayDOM(error)
+displayError(error)
 }
 }
 let form = document.querySelector("form");
@@ -22,6 +23,32 @@ form.addEventListener("submit", (e)=>{
 
 
 
-function displayDOM(error){
+function displayError(error){
    alert(error) 
+};
+
+
+function displayDOM(data) {
+  let dataContainer = document.querySelector("#container");
+  dataContainer.innerHTML = "";
+
+  let place = document.createElement("h2");
+  place.textContent = `Weather for ${data.address}`;
+  dataContainer.appendChild(place);
+
+  data.days.forEach(day => {
+    let card = document.createElement("div");
+    card.classList.add("weather-day");
+
+    card.innerHTML = `
+      <h3>${day.datetime}</h3>
+      <p><strong>Conditions:</strong> ${day.conditions}</p>
+      <p><strong>High:</strong> ${day.tempmax}°C</p>
+      <p><strong>Low:</strong> ${day.tempmin}°C</p>
+      <p><strong>Humidity:</strong> ${day.humidity}%</p>
+      <p><strong>Wind:</strong> ${day.windspeed} km/h</p>
+    `;
+
+    dataContainer.appendChild(card);
+  });
 }
