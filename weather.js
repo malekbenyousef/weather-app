@@ -43,8 +43,8 @@ function displayDOM(data) {
     card.innerHTML = `
       <h3>${day.datetime}</h3>
       <p><strong>Conditions:</strong> ${day.conditions}</p>
-      <p><strong>High:</strong> ${day.tempmax}°C</p>
-      <p><strong>Low:</strong> ${day.tempmin}°C</p>
+      <p><strong>High:</strong> ${Math.round((day.tempmax-32)*5/9)}°C</p>
+      <p><strong>Low:</strong> ${Math.round((day.tempmin-32)*5/9)}°C</p>
       <p><strong>Humidity:</strong> ${day.humidity}%</p>
       <p><strong>Wind:</strong> ${day.windspeed} km/h</p>
     `;
